@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>材料的电性能(二):离子导电 · 快离子导体与稳定氧化锆 · 本征半导体 · 杂质半导体与费密能级</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 布局:页头 + 8 个步骤;主画布(全宽);副画布 | 本步讲解(要点 + 推理链 + 试一试);控制;名词解释;原理与公式。 */
+:root{
+  --bg:#F1F1F5; --surface:#FFFFFF; --surface-2:#F5F5F9; --ink:#191A24; --muted:#5E6072; --line:#D8D9E3;
+  --accent:#4C3FB8; --accent-ink:#FFFFFF; --accent-soft:#E7E4FA;
+  --atom:#3B3D52; --pos:#E03131; --neg:#1C7ED6; --wave:#4C3FB8; --c1:#E8590C; --c2:#2B8A3E; --c3:#C2255C; --gap:#E03131;
+  --grid:rgba(25,26,36,.08); --tick:rgba(25,26,36,.45); --pill:rgba(255,255,255,.93); --canvas:#FBFBFD;
+  --f-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0;font-weight:750}
+.lede{margin:6px 0 0;color:var(--muted);max-width:86ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.tab small{font-size:11.5px;color:var(--muted)}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:10px 14px 8px;flex-wrap:wrap}
+.panel-head b{font-size:14px;font-weight:650}
+.panel-head span{font-size:12px;color:var(--muted)}
+.cv{position:relative;width:100%;background:var(--canvas)}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aBox{aspect-ratio:2.5/1;min-height:240px}
+#bBox{aspect-ratio:1.3/1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:13px;margin:0;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.lesson h3{margin:0;font-size:17px}
+.lesson p{margin:0;font-size:14.5px}
+.lesson ul,.lesson ol{margin:0;padding-left:20px;font-size:14px}
+.lesson li+li{margin-top:3px}
+.chain{border-left:3px solid var(--accent);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.chain .q{font-family:"Times New Roman",Times,serif;font-size:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;overflow-x:auto;white-space:nowrap}
+.chain .q small{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:8px}
+.try{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.try b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 20px;align-items:end}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.field label{font-size:13.5px}
+.field output{font-family:var(--f-num);font-size:13px;font-weight:600}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:7px 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.read{font-family:var(--f-num);font-size:13.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+.tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tip b{color:var(--accent)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gloss div{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface-2);font-size:13.5px}
+.gloss div b{display:block;color:var(--accent);margin-bottom:2px}
+details.theory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.theory>summary{cursor:pointer;padding:14px 16px;font-weight:650;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.theory>summary::-webkit-details-marker{display:none}
+details.theory>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details.theory[open]>summary::before{transform:rotate(45deg)}
+details.theory>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.tb{padding:0 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.tb h3{font-size:15px;margin:0 0 6px}
+.tb p{margin:0 0 8px}
+.eq{font-family:"Times New Roman",Times,serif;font-size:17px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 10px;overflow-x:auto;white-space:nowrap}
+@media (max-width:900px){.pair,.tb{grid-template-columns:minmax(0,1fr)} #aBox{aspect-ratio:1.6/1} .tab{flex:1 1 calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<style>
+.ctab{border-collapse:collapse;font-size:12.5px;width:100%;margin:6px 0}
+.ctab th,.ctab td{border:1px solid var(--line);padding:2px 6px;text-align:center}
+.ctab th{background:var(--surface-2);color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">材料物理性能(北航·田莳)第2章 2.3 离子类载流子导电 · 2.4.1 本征半导体 · 2.4.2 杂质半导体 · 交互演示</p>
+      <h1>离子怎样“跳”着导电,电子和空穴怎样“热激发”出来</h1>
+      <p class="lede">前半:离子导电是离子越过位垒的<b>跳跃</b>——电场把位垒压斜,于是产生净漂移,电导率随温度按阿伦尼乌斯规律增长;它和扩散是同一回事(能斯特–爱因斯坦);快离子导体和立方稳定氧化锆是这一思想的应用,氧探头是它的“明星”。后半:半导体里电子和空穴的数量由<b>禁带宽度、有效质量和温度</b>决定,掺杂把费密能级拉到施主或受主能级附近,再随温度走过“冻结 → 饱和 → 本征”三个区域。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="步骤" id="tabs"></div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><b id="aTitle"></b><span id="aSub"></span></div>
+    <div class="cv" id="aBox"><canvas id="cvA"></canvas></div>
+  </section>
+
+  <section class="pair">
+    <div class="panel">
+      <div class="panel-head"><b id="bTitle"></b><span id="bSub"></span></div>
+      <div class="cv" id="bBox"><canvas id="cvB"></canvas></div>
+    </div>
+    <div class="card lesson" id="lesson"></div>
+  </section>
+
+  <section class="card">
+    <h2>控制</h2>
+    <div class="ctl" id="ctl"></div>
+    <div class="btns" id="btns"></div>
+    <div class="read" id="read" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>名词解释(正文里带虚线下划线的词可以点开)</h2>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <details class="theory">
+    <summary>本页公式汇总<span>位垒跳跃 · 阿伦尼乌斯 · 能斯特–爱因斯坦 · 半导体载流子</span></summary>
+    <div class="tb">
+      <section><h3>离子电导</h3><div class="eq">P = (αkT/h) e^(−V/kT);v̄ = bP sinh(Fb/2kT) ≈ bPF b/(2kT)(弱场)
+σ = (n a z²e²b²/2h) · … e^(−ΔG/RT) → lnσ = lnσ₀ − B/T;σ = Σ Aᵢ e^(−Bᵢ/T)
+σ = Dnq²/kT(能斯特–爱因斯坦);D = μkT/q</div></section>
+      <section><h3>快离子导体与氧探头</h3><div class="eq">E = (RT/4F) ln(p₁/p₂)(p₂ = 21.2 kPa 空气参比)
+Zr₁₋ₓCaₓO₂₋ₓ:每个 Ca²⁺ 产生一个氧空位</div></section>
+      <section><h3>半导体</h3><div class="eq">n = N_c e^(−(E_g−E_F)/kT),p = N_v e^(−E_F/kT);N_c = 2(2πm*kT/h²)^(3/2)
+本征 E_F = E_g/2 + ¾kT ln(m_h*/m_e*);n_i = √(N_cN_v) e^(−E_g/2kT)
+中性:n + N_a⁻ = p + N_d⁺;N_d⁺ = N_d[1−f(E_d)],N_a⁻ = N_a f(E_a);E_d ≈ m*e⁴/(8ε²h²)</div></section>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2, PI = Math.PI;
+const GL = {
+  '本征导电': '离子晶体中基本离子因热振动离开晶格形成热缺陷(离子或空位),这些热缺陷在电场下导电。高温下成为主要导电机制。',
+  '杂质导电': '载流子主要是杂质离子的导电;杂质离子与晶格联系弱,低温下表现显著。',
+  '位垒': '离子从一个平衡位置跳到相邻位置要越过的能量高度 V(陶瓷或玻璃中阻力最小路径上的位垒)。',
+  '激活能': '导电激活能(ΔG 或 ΔH),决定 σ 随温度的变化率;熔点高、结合力大的晶体激活能高。',
+  '能斯特–爱因斯坦方程': 'σ = Dnq²/kT,建立离子电导率与扩散系数的联系;等价于 D = μkT/q。',
+  '肖特基缺陷': '正负离子空位成对出现的热缺陷。',
+  '弗仑克尔缺陷': '离子离开正常位置进入间隙,同时留下空位的热缺陷。',
+  '快离子导体': '固体电解质中电导率比正常离子化合物高几个数量级的材料(FIC,超离子导体)。结构特征:大量远多于可迁移离子数的空位,亚晶格间能量相近、通路连续。',
+  'β–氧化铝': 'AM₁₁O₁₇(Na₂O·11Al₂O₃),A 为 Na⁺、K⁺、Ag⁺、Tl⁺、Li⁺,Na⁺ 沿二维通道迁移,t_i = 1,用于 300 ℃ 钠硫电池。',
+  '立方稳定氧化锆': '加低价阳离子(Ca²⁺、Y³⁺、Sc³⁺…)把萤石型立方 ZrO₂ 稳定到室温,同时产生氧空位,几乎完全是 O²⁻ 导电。',
+  '氧探头': '以稳定氧化锆管为固体电解质、两侧 Pt 电极的固体电池,电动势 E = (RT/4F)ln(p₁/p₂) 反映氧分压。',
+  '本征半导体': '纯的半导体,行为由固有性质决定;每激发一个电子到导带就在价带留下一个空穴。',
+  '禁带宽度': 'E_g,导带底与价带顶的能隙;半导体 ≲ 3 eV,绝缘体 ≳ 6 eV。',
+  '状态密度': 'Z(E),单位能量间隔的量子态数;自由电子近似下 ∝ √E,半导体中用有效质量。',
+  '费密能级': 'E_F,电子占据概率为 1/2 的能量;本征半导体位于禁带中央,掺杂后向施主/受主能级移动。',
+  '施主': '给出电子的杂质(Ⅴ族元素 Sb、As、P 替代 Si),能级 E_d 在导带下约 10⁻² eV;受主(Ⅲ族 In、Al、B)能级 E_a 在价带上方。',
+  'n 型半导体': '施主多于受主,电子是多数载流子。',
+  'p 型半导体': '受主多于施主,空穴是多数载流子。',
+  '电中性条件': 'n + N_a⁻ = p + N_d⁺,据此可解出费密能级。'
+};
+$('gloss').innerHTML = Object.entries(GL).map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('');
+const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) { const t = el.dataset.t; tip.innerHTML = `<b>${t}</b><br>${GL[t] || ''}`; tip.hidden = false; const r = el.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight; let x = Math.min(window.innerWidth - tw - 12, Math.max(12, r.left)); let y = r.bottom + 6; if (y + th > window.innerHeight - 8) y = r.top - th - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tipFor = el; }
+document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el) showTip(el); });
+document.addEventListener('mouseout', e => { const el = e.target.closest('.term'); if (el && tipFor === el) { tip.hidden = true; tipFor = null; } });
+document.addEventListener('click', e => { const el = e.target.closest('.term'); if (el) { if (tipFor === el && !tip.hidden) { tip.hidden = true; tipFor = null; } else showTip(el); } else if (!e.target.closest('.tip')) { tip.hidden = true; tipFor = null; } });
+
+const T = (w, l) => `<span class="term" data-t="${w}">${l || w}</span>`;
+/* ================= 画布工具 ================= */
+let C = {};
+const VARS = ['bg','surface','surface-2','ink','muted','line','accent','atom','pos','neg','wave','c1','c2','c3','gap','grid','tick','pill','canvas','f-ui','f-num'];
+function readColors() { const cs = getComputedStyle(document.documentElement); VARS.forEach(v => C[v] = cs.getPropertyValue('--' + v).trim()); }
+const cvs = {}; let dpr = 1;
+function setup(id) { const c = $(id); cvs[id] = { c, g: c.getContext('2d'), w: 0, h: 0 }; new ResizeObserver(() => { const r = c.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); Object.assign(cvs[id], { w: r.width, h: r.height }); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }).observe(c.parentElement); }
+['cvA', 'cvB'].forEach(setup);
+function begin(id) { const o = cvs[id]; o.g.setTransform(dpr, 0, 0, dpr, 0, 0); o.g.clearRect(0, 0, o.w, o.h); return o; }
+function arrow(g, x1, y1, x2, y2, col, lw = 2.2) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), hs = Math.min(9, L * .45);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - Math.cos(a) * hs * .8, y2 - Math.sin(a) * hs * .8); g.stroke();
+  g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .45) * hs, y2 - Math.sin(a - .45) * hs); g.lineTo(x2 - Math.cos(a + .45) * hs, y2 - Math.sin(a + .45) * hs); g.closePath(); g.fill();
+}
+function pill(g, txt, x, y, col, align = 'center', size = 12) {
+  g.font = `600 ${size}px ${C['f-ui']}`; const tw = g.measureText(txt).width + 10, h = size + 7;
+  const x0 = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;
+  g.fillStyle = C.pill; g.beginPath(); g.roundRect ? g.roundRect(x0, y - h / 2, tw, h, 4) : g.rect(x0, y - h / 2, tw, h); g.fill();
+  g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x0 + 5, y + .5);
+}
+function txt(g, s, x, y, col, size = 12, align = 'center', base = 'middle', weight = 500) { g.font = `${weight} ${size}px ${C['f-ui']}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+// 通用坐标系
+function axes(g, W, H, o) {
+  const { x0, x1, y0, y1, L = 46, R = 14, T = 14, B = 30, xl = '', yl = '', xt = null } = o;
+  const pw = W - L - R, ph = H - T - B, X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + ph - (y - y0) / (y1 - y0) * ph;
+  g.strokeStyle = C.grid; g.lineWidth = 1; g.font = `10.5px ${C['f-num']}`; g.fillStyle = C.muted;
+  const ys = niceStep((y1 - y0) / 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillText(+y.toFixed(2) + '', L - 5, Y(y)); }
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  if (xt) xt.forEach(([v, s]) => { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(s, X(v), T + ph + 5); });
+  else { const xs = niceStep((x1 - x0) / 6); for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) { g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + ph); g.stroke(); g.fillText(+x.toFixed(2) + '', X(x), T + ph + 5); } }
+  g.strokeStyle = C.tick; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+  g.fillStyle = C.muted; g.font = `11px ${C['f-ui']}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(yl, L + 5, T + 2);
+  g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(xl, L + pw - 4, T + ph - 3);
+  return { X, Y, L, T, pw, ph };
+}
+function curve(g, fn, a, b, X, Y, col, lw = 2, dash = [], n = 300) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = fn(x); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); } g.stroke(); g.setLineDash([]); }
+
+
+const P = { t: 0, Vb1: 0.5, Tk1: 600, Fb1: 0.15, lx2: -4, Hm2: 0.7, Ef2: 2.4, Ee2: 0, qv3: 3, lD3: -9, ln3: 21, T3: 600, Eh4: 169, T4: 600, w4: 1.0, th5: 0.5, dH5: 0.17, T5: 700, x6: 0.15, T6: 1000, lp6: 2, af6: 14.7, T7: 300, Eg7: 1.12, me7: 1.08, mh7: 0.56, T8: 300, lNd8: 22, lNa8: 0, er8: 12, mr8: 0.5, Eg8: 1.12 };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3), f0 = v => (+v).toFixed(0);
+const g0 = document.createElement('canvas').getContext('2d');
+function alpha(col, a) { g0.fillStyle = col; const c = g0.fillStyle; if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; } return c.replace(/rgba?\(([^)]*)\)/, (m, s) => `rgba(${s.split(',').slice(0, 3).join(',')},${a})`); }
+function dot(g, x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function ln(g, x1, y1, x2, y2, col, lw = 1.5, dash = []) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
+function poly(g, pts, col, lw = 1.5, close = false, fill = null, dash = []) { if (!pts.length) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (col) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); } }
+const sci = v => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / Math.pow(10, e); return Math.abs(e) < 3 ? (+v.toPrecision(3)) + '' : m.toFixed(2) + '×10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
+const kB = 8.617e-5;   // eV/K
+const STEPS = [];
+
+/* ===================== ① 位垒跳跃与漂移 ===================== */
+const NW = 24;
+STEPS.push({ tab: ['① 离子越过位垒', '电场压斜位垒 → 净漂移'], aT: '离子在周期势阱里跳跃:加电场后向右的位垒低、向左的位垒高', aS: '蓝点 = 可移动离子,曲线 = 沿 x 的势能(已叠加电场的倾斜);跳跃概率 P± = (P/2)exp(±Fb/2kT)', bT: '平均漂移速度 v̄ ∝ sinh(Fb/2kT)', bS: '弱场:线性(符合欧姆定律);强场:指数增长。室温下电场需 > 10 V/cm 量级 bF 才与 kT 可比',
+  enter() { P.Vb1 = 0.5; P.Tk1 = 600; P.Fb1 = 0.15; this.ions = null; syncCtl(); },
+  tick(dt) { if (!this.ions) { this.ions = []; for (let i = 0; i < NW; i += 3) this.ions.push(i); this.net = 0; this.cnt = 0; this.t0 = 0; }
+    const kT = kB * P.Tk1, r = Math.min(80, 3 * Math.exp(-(P.Vb1 - 0.5) / kT + 0 - (-0.0)) * Math.exp(0.5 / (kB * 600) - 0.5 / kT) * Math.exp(0) ); const base = 3 * Math.exp(-(P.Vb1) / kT + 0.5 / (kB * 600)), rp = Math.min(60, base * Math.exp(P.Fb1 / (2 * kT))), rm = Math.min(60, base * Math.exp(-P.Fb1 / (2 * kT))); void r;
+    this.ions = this.ions.map((x, i, arr) => { const u = Math.random(); let nx = x; if (u < rp * dt) nx = (x + 1) % NW; else if (u < (rp + rm) * dt) nx = (x + NW - 1) % NW; if (nx !== x && arr.includes(nx)) nx = x; if (nx !== x) { this.net += (nx - x + NW) % NW === 1 ? 1 : -1; this.cnt++; } return nx; }); this.t0 += dt; },
+  ctl: [['Vb1', '位垒高度 V / eV', 0.2, 1.2, 0.01, f2], ['Tk1', '温度 T / K', 300, 1000, 10, v => v + ' K'], ['Fb1', '电场做功 Fb / eV(每格)', 0, 0.4, 0.005, f3]],
+  lesson() { const kT = kB * P.Tk1, x = P.Fb1 / (2 * kT), base = 3 * Math.exp(-P.Vb1 / kT + 0.5 / (kB * 600)); return `<h3>① ${T('本征导电')}与${T('杂质导电')}:${T('位垒')}跳跃(2.3.1)</h3>
+<p>离子电导是带电荷的离子载流子在电场作用下的定向运动,分两类:(1) 晶体点阵的基本离子由于热振动离开晶格,形成${T('肖特基缺陷')}/${T('弗仑克尔缺陷')}等热缺陷(离子或空位)参与导电——<b>本征导电</b>;(2) 载流子主要是杂质——<b>杂质导电</b>。杂质离子与晶格联系弱,所以低温时杂质导电显著,高温时本征导电才占主导。载流子一定是材料中最易移动的离子:硅酸盐玻璃里通常是 SiO₂ 基体中的一价阳离子,多晶陶瓷里晶界上的碱金属离子迁移是主体(在快离子导体中也是)。</p>
+<p>设离子沿 x 方向在势阱间跳跃,位垒为 V,越过位垒的几率 P = (αkT/h)exp(−V/kT)(2.26),α 为与不可逆跳跃相关的适应系数,kT/h 是离子在势阱中的振动频率。加电场后沿电场方向位垒降低 ½zeEb = ½Fb(b 为势阱间距),几率为 P* = ½(αkT/h)exp(−(V − ½Fb)/kT)(2.27);向左则提高。故 P⁺ = ½P exp(Fb/2kT),P⁻ = ½P exp(−Fb/2kT)(2.28),向右跳的次数多于向左,出现平均漂移速度 v̄ = b(P⁺ − P⁻) = bP sinh(Fb/2kT)(2.29)。弱场(Fb ≪ 2kT)时 v̄ ≈ (b/2)P·Fb/(2kT)·…(2.30),与电场成正比 → 欧姆定律;强场时 (2.29) 中第一项占主导,v̄ ∝ exp(bF/2kT)(2.31)。电流密度 j = nzev̄(2.32),代入得 j = n z²e²b²PE/(2kT)(2.33)(弱场)。</p>
+<div class="eq">V = ${f2(P.Vb1)} eV,T = ${P.Tk1} K,Fb = ${f3(P.Fb1)} eV:Fb/2kT = ${x.toFixed(2)} → sinh = ${Math.sinh(x).toFixed(3)}(弱场近似 ${x.toFixed(3)})
+示意跳跃频率:本征 P ∝ ${sci(base)} /s;净漂移 ${this.net || 0} 次 / 总跳跃 ${this.cnt || 0} 次(模拟中)</div>
+<p>注:模拟的跳跃频率按“默认参数下每秒约 3 次”归一化,只表现玻尔兹曼因子 exp(−V/kT) 的相对变化,不代表真实频率。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ions = this.ions || [], yb = H * 0.62, hh = H * 0.28, Fb = P.Fb1, X = i => 20 + (W - 40) * (i + 0.5) / NW; const U = i => yb - hh * (0.5 + 0.5 * Math.cos(TAU * (i) / 1)) * 0; const pts = []; for (let k = 0; k <= 300; k++) { const xx = k / 300 * NW, e = 0.5 + 0.5 * Math.cos(TAU * xx), tilt = -Fb * xx / (NW) * 6; pts.push([20 + (W - 40) * xx / NW, yb - hh * e * (P.Vb1 / 1.2) * 1.6 - tilt * 30 * (H * 0.0035)]); } poly(g, pts, C.ink, 2.2);
+    ions.forEach(i => { const xx = i, e = 0.5 + 0.5 * Math.cos(TAU * (xx + 0.5 - 0.5)), tilt = -Fb * (xx + 0.5) / NW * 6; dot(g, 20 + (W - 40) * (xx + 0.5) / NW, yb - hh * (0.5 + 0.5 * Math.cos(TAU * (xx + 0.5))) * (P.Vb1 / 1.2) * 1.6 - tilt * 30 * (H * 0.0035) - 7, 6.5, C.accent); void e; });
+    arrow(g, W - 120, 24, W - 40, 24, C.gap, 3); txt(g, '电场力 F', W - 125, 24, C.gap, 12.5, 'right', 'middle', 700); txt(g, `V = ${f2(P.Vb1)} eV,势阱间距 b`, 20, 22, C.muted, 12, 'left'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 6, y0: 0, y1: 20, xl: 'Fb/2kT', yl: 'v̄ 相对' }), kT = kB * P.Tk1, x = P.Fb1 / (2 * kT); curve(g, u => Math.sinh(u), 0, 6, ax.X, ax.Y, C.accent, 3.2, [], 120); curve(g, u => u, 0, 6, ax.X, ax.Y, alpha(C.muted, 0.8), 1.5, [5, 3], 20); dot(g, ax.X(clamp(x, 0, 6)), ax.Y(Math.min(20, Math.sinh(clamp(x, 0, 6)))), 7, C.gap); txt(g, 'sinh(x)', ax.X(5.9), ax.Y(18), C.accent, 12.5, 'right'); txt(g, '虚线:线性(欧姆)', ax.X(5.9), ax.Y(8), C.muted, 11.5, 'right'); }
+});
+
+/* ===================== ② 阿伦尼乌斯与拐点 ===================== */
+function sig2(Tk) { const x = Math.pow(10, P.lx2), Hm = P.Hm2, Ef = P.Ef2, kT = kB * Tk; return { imp: x * Math.exp(-Hm / kT) / Tk * 1e4, int: Math.exp(-(Ef / 2 + Hm) / kT) / Tk * 1e4, ele: P.Ee2 > 0 ? 1e3 * Math.exp(-P.Ee2 / kT) / Tk * 1e4 : 0 }; }
+STEPS.push({ tab: ['② 阿伦尼乌斯 · 杂质区/本征区', 'lnσ = lnσ₀ − B/T'], aT: 'lg σ – 1/T:低温杂质导电(斜率小)→ 拐点 → 高温本征导电(斜率大)', aS: '杂质浓度越高,杂质区越长、拐点向高温移;斜率 = 激活能。刚玉在高温下可能转为电子导电(电子项可开关)', bT: '同一曲线的组成:各载流子的贡献叠加', bS: 'σ = ΣAᵢ exp(−Bᵢ/T)(2.43):每种载流子一条直线,总曲线为其和',
+  enter() { P.lx2 = -4; P.Hm2 = 0.7; P.Ef2 = 2.4; P.Ee2 = 0; syncCtl(); },
+  ctl: [['lx2', '杂质(掺杂)浓度 lg x', -7, -1, 0.05, v => '10^' + f2(v)], ['Hm2', '迁移激活能 H_m / eV', 0.2, 1.4, 0.01, f2], ['Ef2', '缺陷形成能 E_f / eV', 1, 4, 0.05, f2], ['Ee2', '电子导电激活能 / eV(0=关)', 0, 4, 0.05, v => v ? f2(v) : '关']],
+  lesson() { const x = Math.pow(10, P.lx2), Tkn = P.Ef2 / (2 * kB * Math.log(1 / x)); return `<h3>② 电导率与温度:阿伦尼乌斯关系(2.3.1,续)与影响因素之温度(2.3.3.1)</h3>
+<p>令 V = ΔG_dc/N₀(2.34)(ΔG_dc 为直流条件下的自由能变化),电流密度 j = n a z²e²b³E/(2h)·exp(−ΔG_dc/RT)(2.35),电阻率 ρ = E/j = (2h/(n a z²e²b²))·exp(ΔG_dc/RT)(2.36),取对数 lgρ = lg(2h/naz²e²b²) + ΔG_dc/RT(2.37),电导 lgσ = lg(naz²e²b²/2h) − ΔG_dc/RT(2.38),即 lnσ = lnσ₀ − B/T(2.39)。图 2.21(离子玻璃)、2.22(氧化物陶瓷)的 lgρ–1/T 和 lgσ–1/T 实测曲线与此一致,玻璃经验电阻公式 lgρ = A + B/T(2.40)。由 ΔG = ΔH − TΔS(2.41),σ 写成 lgσ = lg(…) + ΔS_dc/R − ΔH_dc/RT(2.42),由 lgσ–1/T 的斜率和截距可求焓变和熵变。材料中存在多种载流子时 σ = ΣAᵢexp(−Bᵢ/T)(2.43)。</p>
+<p>随温度升高,lnσ–1/T 曲线的斜率会出现<b>拐点</b>(图 2.23):高温区本征导电、低温区杂质导电。但拐点<b>不一定是离子导电机制的变化,也可能是载流子种类变化</b>:例如刚玉低温为杂质离子导电,高温则是电子导电。</p>
+<p>补充的简单模型:杂质导电 σ_imp ∝ x·exp(−H_m/kT),本征导电 σ_int ∝ exp(−(E_f/2 + H_m)/kT)(每个热缺陷的形成能 E_f 要平分到两种缺陷上),二者相等的温度是拐点 T* = E_f/(2k·ln(1/x))。书中只给到定性描述。</p>
+<div class="eq">x = 10^${f2(P.lx2)}:拐点 T* = ${f0(Tkn)} K(1000/T = ${(1000 / Tkn).toFixed(2)});杂质区斜率 = H_m = ${f2(P.Hm2)} eV,本征区斜率 = H_m + E_f/2 = ${f2(P.Hm2 + P.Ef2 / 2)} eV
+${P.Ee2 > 0 ? '电子项(激活能 ' + f2(P.Ee2) + ' eV)已开启:最高温区转为电子导电' : '电子项关闭'}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0.8, x1: 3.5, y0: -16, y1: 4, xl: '1000/T / K⁻¹', yl: 'lg σ(相对)' }), lg = v => Math.log10(Math.max(v, 1e-30)); curve(g, u => lg(sig2(1000 / u).imp + sig2(1000 / u).int + sig2(1000 / u).ele), 0.8, 3.5, ax.X, ax.Y, C.accent, 3.4, [], 200); const Tkn = P.Ef2 / (2 * kB * Math.log(1 / Math.pow(10, P.lx2))), uk = 1000 / Tkn; if (uk > 0.8 && uk < 3.5) { ln(g, ax.X(uk), ax.T, ax.X(uk), ax.T + ax.ph, C.gap, 1.2, [4, 3]); txt(g, '拐点', ax.X(uk) + 4, ax.T + 12, C.gap, 12, 'left', 'middle', 700); } txt(g, '左(高温):本征 / 电子;右(低温):杂质', ax.X(3.45), ax.Y(3.2), C.muted, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0.8, x1: 3.5, y0: -16, y1: 4, xl: '1000/T / K⁻¹', yl: 'lg σ' }), lg = v => Math.log10(Math.max(v, 1e-30)); curve(g, u => lg(sig2(1000 / u).imp), 0.8, 3.5, ax.X, ax.Y, C.c2, 2.4, [], 120); curve(g, u => lg(sig2(1000 / u).int), 0.8, 3.5, ax.X, ax.Y, C.gap, 2.4, [], 120); if (P.Ee2 > 0) curve(g, u => lg(sig2(1000 / u).ele), 0.8, 3.5, ax.X, ax.Y, C.c3, 2.4, [], 120); curve(g, u => lg(sig2(1000 / u).imp + sig2(1000 / u).int + sig2(1000 / u).ele), 0.8, 3.5, ax.X, ax.Y, alpha(C.ink, 0.8), 1.6, [4, 3], 200); txt(g, '蓝:杂质  橙:本征  绿:电子  黑虚:总和', ax.X(3.45), ax.Y(3.2), C.muted, 11.5, 'right'); }
+});
+
+/* ===================== ③ 能斯特–爱因斯坦 ===================== */
+STEPS.push({ tab: ['③ 能斯特–爱因斯坦', '扩散与电导是同一回事'], aT: '电场把离子“推”向一端,浓度梯度又把它们“扩散”回来:平衡时成玻尔兹曼分布', aS: '粒子随机游走 + 电场漂移,反射壁;直方图是模拟浓度,虚线为 n ∝ exp(−qV/kT)', bT: 'σ = D n q²/kT:σ 与 D 成正比', bS: '用对数坐标:斜率 1;改变 n、T 平移直线。右上点为当前参数',
+  enter() { P.qv3 = 3; P.lD3 = -9; P.ln3 = 21; P.T3 = 600; this.p = null; syncCtl(); },
+  tick(dt) { if (!this.p) { this.p = []; for (let i = 0; i < 400; i++) this.p.push(Math.random()); } const dr = P.qv3 * 0.08, df = 0.09; this.p = this.p.map(x => { let nx = x + dr * dt + df * (Math.random() * 2 - 1) * Math.sqrt(dt) * 3; if (nx < 0) nx = -nx; if (nx > 1) nx = 2 - nx; return clamp(nx, 0, 1); }); },
+  ctl: [['qv3', '电场势差 qV/kT(整个箱子)', 0, 6, 0.05, f2], ['lD3', '扩散系数 lg D / (cm²/s)', -14, -5, 0.1, v => '10^' + f1(v)], ['ln3', '离子浓度 lg n / (cm⁻³)', 18, 22, 0.1, v => '10^' + f1(v)], ['T3', '温度 T / K', 300, 1200, 10, v => v + ' K']],
+  lesson() { const D = Math.pow(10, P.lD3), n = Math.pow(10, P.ln3), q = 1.602e-19, kT = 1.381e-23 * P.T3, sig = D * 1e-4 * n * 1e6 * q * q / kT, mu = q * D * 1e-4 / kT; return `<h3>③ 离子电导与扩散:能斯特–爱因斯坦方程(2.3.2)</h3>
+<p>离子尺寸和质量都比电子大得多,在固体中运动方式是从一个平衡位置<b>跳跃</b>到另一个平衡位置,所以离子导电也可看作离子在电场作用下的扩散;扩散路径畅通,扩散系数高,电导率也高。推导:浓度梯度形成的扩散电流密度 J₁ = −Dq(∂n/∂x)(2.44);电场产生的电流 J₂ = σE = −σ(∂V/∂x)(2.45);二者同时存在 J = −Dq∂n/∂x − σ∂V/∂x(2.46)。按玻尔兹曼分布 n = n₀exp(−qV/kT)(2.47),∂n/∂x = −(qn/kT)∂V/∂x(2.48)。热平衡下净电流为零:0 = nDq²/kT·∂V/∂x − σ∂V/∂x(2.49),所以 σ = Dnq²/kT(2.50)——这就是${T('能斯特–爱因斯坦方程')},在离子电导率与扩散系数之间建立了联系。结合 σ = nqμ,得 D = μkT/q = BkT(2.51),μ 为离子迁移率,B = μ/q 为离子绝对迁移率。</p>
+<div class="eq">T = ${P.T3} K,n = ${sci(n)} cm⁻³,D = ${sci(D)} cm²/s → σ = Dnq²/kT = <b>${sci(sig)} S/cm</b>;迁移率 μ = qD/kT = ${sci(mu)} cm²/(V·s)
+箱内势差 qV/kT = ${f2(P.qv3)} → 两端浓度比 e^(qV/kT) = ${Math.exp(P.qv3).toFixed(1)}</div>
+<p>读图:电场(这里取向右)把离子推向右端堆积,浓度梯度产生向左的扩散流;稳态时二者抵消,直方图贴合虚线,这正是推导 (2.49) 时的“净电流为零”条件。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, p = this.p || [], bx = 24, bw = W - 48, by = 30, bh = H * 0.46; g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); p.forEach((x, i) => dot(g, bx + x * bw, by + 8 + ((i * 0.6180339) % 1) * (bh - 16), 2.2, alpha(C.accent, 0.7))); arrow(g, bx + 10, by - 12, bx + 80, by - 12, C.gap, 2.6); txt(g, '场', bx + 86, by - 12, C.gap, 12, 'left');
+    const nb = 20, h = new Array(nb).fill(0); p.forEach(x => h[Math.min(nb - 1, Math.floor(x * nb))]++); const a = P.qv3, norm = a < 1e-6 ? 1 : a / (1 - Math.exp(-a)), y0 = by + bh + 14, hh = H - y0 - 24, pmax = Math.max(norm * 1.1, ...h.map(v => v / (p.length / nb)) ) * 1.05; h.forEach((v, i) => { const hv = v / (p.length / nb); g.fillStyle = alpha(C.accent, 0.55); g.fillRect(bx + i * bw / nb + 1, y0 + hh - hv / pmax * hh, bw / nb - 2, hv / pmax * hh); }); const pts = []; for (let k = 0; k <= 100; k++) { const u = k / 100; pts.push([bx + u * bw, y0 + hh - (a < 1e-6 ? 1 : a * Math.exp(a * u) / (Math.exp(a) - 1)) / pmax * hh]); } poly(g, pts, C.gap, 2.4, false, null, [5, 3]); txt(g, '浓度 n(x)', bx, y0 - 3, C.muted, 11.5, 'left', 'bottom'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: -14, x1: -5, y0: -10, y1: 4, xl: 'lg D / (cm²/s)', yl: 'lg σ / (S/cm)' }), n = Math.pow(10, P.ln3), q = 1.602e-19, kT = 1.381e-23 * P.T3, f = lD => Math.log10(Math.pow(10, lD) * 1e-4 * n * 1e6 * q * q / kT); curve(g, f, -14, -5, ax.X, ax.Y, C.accent, 3.2, [], 20); dot(g, ax.X(P.lD3), ax.Y(f(P.lD3)), 7, C.gap); txt(g, '斜率 = 1', ax.X(-6), ax.Y(f(-6)) + 18, C.muted, 12, 'center'); }
+});
+
+/* ===================== ④ 影响因素 ===================== */
+const EACT = { NaF: 216, NaCl: 169, NaI: 118 };
+STEPS.push({ tab: ['④ 离子性质 · 结构 · 缺陷', '激活能决定一切'], aT: '激活能越低,电导率越高:σ ∝ exp(−E/RT)', aS: 'NaF 216、NaCl 169、NaI 118 kJ/mol:阴离子半径增大 → 阳离子激活能显著降低;图为同一温度下的相对电导率(对数)', bT: '晶体结构提供的“通路”:通道宽度 vs 离子大小', bS: '通道越宽、离子越小,位垒越低(示意);高价阳离子价键强,激活能更高',
+  enter() { P.Eh4 = 169; P.T4 = 600; P.w4 = 1.0; syncCtl(); },
+  ctl: [['Eh4', '导电激活能 E / (kJ/mol)', 40, 300, 1, v => v + ' kJ/mol'], ['T4', '温度 T / K', 300, 1000, 10, v => v + ' K'], ['w4', '通道宽度 / 离子直径', 0.6, 1.6, 0.01, f2]],
+  btn: Object.entries(EACT).map(([nm, e]) => [nm, () => { P.Eh4 = e; syncCtl(); }]),
+  lesson() { const R = 8.314e-3, rel = (E, Tk) => Math.exp(-E / (R * Tk)), s = rel(P.Eh4, P.T4), s0 = rel(169, P.T4); return `<h3>④ 离子电导的影响因素(2.3.3)</h3>
+<p><b>离子性质与晶体结构</b>是通过改变导电激活能实现的。熔点高的晶体结合力大,相应导电激活能高,电导率低;碱卤化合物中,负离子半径增大,其正离子激活能显著降低:NaF 216 kJ/mol,NaCl 只有 169,NaI 只有 118,所以导电率提高。一价正离子尺寸小、荷电少,活化能低;高价正离子价键强,激活能高,迁移率低,电导率也低。晶体结构的影响是提供利于离子移动的“通路”:结构有较大间隙,离子易于移动,激活能就低,这在固体电解质里看得更清楚(图 2.24 给出不同尺寸的二价离子在 20Na₂O·20MO·60SiO₂ 玻璃中对电阻率的影响;图曲线 OCR 无法读出,此处不复现具体数值)。</p>
+<p><b>点缺陷的影响</b>:理想晶体没有点缺陷,热激活产生${T('肖特基缺陷')}(V_M″ 和 V_X˙˙)或${T('弗仑克尔缺陷')}(M_i˙˙ 和 V_M″)。不等价固溶掺杂也产生缺陷,如 AgBr 中掺 CdBr₂ 生成 Cd_Ag˙ 和 V_Ag′。气氛变化使正负离子化学计量比改变也会生成缺陷,例如稳定型 ZrO₂ 因氧脱离而生成氧空位。根据电中性原则,产生离子型缺陷的同时也会出现电子性缺陷,它们都显著影响电导率。</p>
+<div class="eq">E = ${P.Eh4} kJ/mol,T = ${P.T4} K:σ ∝ exp(−E/RT) = ${sci(s)};相对 NaCl(169):×${(s / s0).toExponential(2)}
+NaF(216)/NaCl:×${(rel(216, P.T4) / s0).toExponential(2)};NaI(118)/NaCl:×${(rel(118, P.T4) / s0).toExponential(2)}</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 40, x1: 300, y0: -22, y1: 0, xl: 'E / (kJ/mol)', yl: 'lg σ(相对)' }), R = 8.314e-3, f = E => Math.log10(Math.exp(-E / (R * P.T4))); curve(g, f, 40, 300, ax.X, ax.Y, C.accent, 3.2, [], 60); Object.entries(EACT).forEach(([nm, e]) => { dot(g, ax.X(e), ax.Y(f(e)), 6, C.c2); txt(g, nm, ax.X(e) + 6, ax.Y(f(e)) - 10, C.c2, 12, 'left', 'bottom', 700); }); dot(g, ax.X(P.Eh4), ax.Y(f(P.Eh4)), 8, C.gap); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, cy = H / 2, nc = 4, gx = W / (nc + 1), gap = 36 * P.w4 + 4; for (let i = 0; i < nc; i++) { const x = gx * (i + 1); [[-1], [1]].forEach(([s]) => { dot(g, x, cy + s * (gap / 2 + 20), 20, alpha(C.c2, 0.45)); }); } const rIon = 14, bn = (rIon * 2) / gap, Eb = 0.2 + 1.0 * Math.max(0, bn - 0.3) * Math.max(0, bn - 0.3) * 1.2; const t = (P.t * 0.25) % 1, x = gx * 0.5 + t * gx * nc; dot(g, x, cy, rIon, C.accent); ln(g, gx * 0.5, cy, gx * (nc + 0.5), cy, alpha(C.accent, 0.3), 1.2, [4, 3]); txt(g, `通道/离子 = ${f2(P.w4)} → 位垒(示意)${Eb.toFixed(2)} eV`, W / 2, H - 14, C.ink, 12.5, 'center', 'bottom', 700); txt(g, '大离子骨架', W / 2, 14, C.c2, 11.5, 'center'); }
+});
+
+/* ===================== ⑤ 快离子导体 ===================== */
+const FIC = [['α-AgI', 1, 150, 0.05], ['Ag₂S', 3.8, 200, 0.05], ['CuS', 0.2, 400, 0.25], ['AgAl₁₁O₁₇', 0.1, 500, 0.18], ['β-氧化铝', 0.35, 300, 0.17], ['ZrO₂-10%Sc₂O₃', 0.25, 1000, 0.65], ['Bi₂O₃·25%Y₂O₃', 0.16, 700, 0.6]];
+const NX = 16, NY = 9;
+STEPS.push({ tab: ['⑤ 快离子导体', '大量空位 + 平坦通路'], aT: '二维晶格上的“离子气”:只有空位足够多、位垒足够低,离子才“流动”起来', aS: 'θ = 被离子占据的格点分数;离子只能跳到相邻空位。右下角给出示踪扩散系数估计(格点²/s)', bT: '书表 2.8:几种快离子导体的 lg σ – 1/T', bS: '起点为表中给出的 (σ,温度),斜率取激活能 ΔH(OCR 对应关系已核对:表内 kcal 与 eV 一致);黑线为模拟参数对应线',
+  enter() { P.th5 = 0.5; P.dH5 = 0.17; P.T5 = 700; this.init(); syncCtl(); },
+  init() { this.ions = []; const used = new Set(); const n = Math.round(P.th5 * NX * NY); while (this.ions.length < n) { const x = Math.floor(Math.random() * NX), y = Math.floor(Math.random() * NY), k = x + y * NX; if (!used.has(k)) { used.add(k); this.ions.push({ x, y, ux: x, uy: y }); } } this.occ = used; this.tt = 0; this.n0 = n; },
+  tick(dt) { if (!this.ions || Math.abs(this.n0 - Math.round(P.th5 * NX * NY)) > 3) this.init(); const r = 30 * Math.exp(-(P.dH5 / (kB * P.T5) - 0.17 / (kB * 600))), pr = Math.min(0.9, r * dt); this.ions.forEach(a => { if (Math.random() < pr) { const d = [[1, 0], [-1, 0], [0, 1], [0, -1]][Math.floor(Math.random() * 4)], nx = (a.x + d[0] + NX) % NX, ny = (a.y + d[1] + NY) % NY, k = nx + ny * NX; if (!this.occ.has(k)) { this.occ.delete(a.x + a.y * NX); this.occ.add(k); a.x = nx; a.y = ny; a.ux += d[0]; a.uy += d[1]; } } }); this.tt += dt; },
+  ctl: [['th5', '格点占据分数 θ', 0.05, 1, 0.01, f2], ['dH5', '激活能 ΔH / eV', 0.03, 1.0, 0.005, f3], ['T5', '温度 T / K', 300, 1500, 10, v => v + ' K']],
+  btn: [['β-氧化铝式(低激活能)', () => { P.th5 = 0.5; P.dH5 = 0.17; P.T5 = 700; syncCtl(); }], ['有序满占据(θ=1)', () => { P.th5 = 1; syncCtl(); }], ['氧化物电解质(高激活能)', () => { P.th5 = 0.5; P.dH5 = 0.65; P.T5 = 1000; syncCtl(); }]],
+  lesson() { const msd = (this.ions || []).reduce((s, a) => s + (a.ux - a.x0 || 0) * 0, 0), r = 30 * Math.exp(-(P.dH5 / (kB * P.T5) - 0.17 / (kB * 600))), Dest = r * (1 - P.th5) / 4; return `<h3>⑤ ${T('快离子导体')}(2.3.4.1)</h3>
+<p>具有离子导电的固体物质称固体电解质。有些固体电解质的电导率比正常离子化合物高出几个数量级,所以叫快离子导体(FIC)、最佳离子导体或超离子导体。一般分三组:(1) 银和铜的卤族和硫族化合物,金属原子在其中的键合位置相对随意;(2) 具有 ${T('β–氧化铝')}结构的高迁移率单价阳离子氧化物;(3) 具有 CaF₂ 结构的高浓度缺陷氧化物,如 CaO·ZrO₂、Y₂O₃·ZrO₂。β–氧化铝是非化学计量比铝酸盐中最重要的成员(其余 β′、β″),化学式 AM₁₁O₁₇,A 为一价阳离子 Na⁺、K⁺、Ag⁺、Tl⁺、Li⁺,t_i = 1,用于 300 ℃ 的 Na–S 电池;同结构的亚铁磁材料 KFe₁₁O₁₇ 含 Fe²⁺/Fe³⁺,离子与电子混合导电,用作电池电极;CaO 稳定的 ZrO₂ 几乎完全是 O²⁻ 导电。结构决定导电离子类型和电导率:一般亚晶格无序且有空位;Na₃Zr₂PSi₂O₁₂ 是三维无序迁移,β–氧化铝(Na₂O·11Al₂O₃)中 Na⁺ 靠二维缺陷传导,LiAlSiO₄ 的迁移路径是一维的。</p>
+<p>结构上都有<b>四个特征</b>:(1) 晶体结构的主体由一类占特定位置的离子构成;(2) 有大量空位,数量远高于可移动的离子数,无序晶格里总有可供迁移离子占据的空位;(3) 亚晶格点阵之间有近乎相等的能量和相对低的激活能;(4) 点阵间总有通路,沿有利路径可平移。对于满足化学计量比的化合物,低温下传导离子有序,较高温度下亚晶格变无序,离子运动像液态一样容易;缺陷化合物甚至低温即可无序。</p>
+<div class="eq">θ = ${f2(P.th5)},ΔH = ${f3(P.dH5)} eV,T = ${P.T5} K:跳跃尝试频率 ∝ ${sci(r)} /s;示踪扩散系数估计 D ≈ r(1−θ)/4 = ${sci(Dest)} 格点²/s
+${P.th5 > 0.97 ? '<b>格点被占满:没有空位,离子几乎冻结(有序态)</b>' : P.dH5 > 0.5 && P.T5 < 900 ? '<b>位垒太高:离子“跳不动”</b>' : '离子可以沿空位网络流动'}</div>
+<p>注:模拟是格气模型示意,强调“空位 + 低位垒”两个条件;速率按 ΔH = 0.17 eV、600 K 时约 30 次/s 归一。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, cw = Math.min((W - 30) / NX, (H - 36) / NY), x0 = (W - cw * NX) / 2, y0 = 18; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { g.strokeStyle = alpha(C.muted, 0.35); g.strokeRect(x0 + i * cw + cw * 0.15, y0 + j * cw + cw * 0.15, cw * 0.7, cw * 0.7); } (this.ions || []).forEach(a => dot(g, x0 + (a.x + 0.5) * cw, y0 + (a.y + 0.5) * cw, cw * 0.28, C.accent)); const freeN = NX * NY - (this.ions || []).length; txt(g, `空位 ${freeN} / ${NX * NY}`, W - 10, H - 10, C.muted, 12, 'right', 'bottom', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0.5, x1: 3, y0: -8, y1: 2, xl: '1000/T / K⁻¹', yl: 'lg σ / (S/cm)' }), cols = [C.accent, C.c2, C.c3, C.gap, C.accent, C.c2, C.c3]; FIC.forEach(([nm, s, tc, dh], i) => { const u0 = 1000 / (tc + 273.15), f = u => Math.log10(s) - dh * 11604.5 / 1000 * (u - u0) / Math.LN10; curve(g, f, 0.5, 3, ax.X, ax.Y, alpha(cols[i], 0.75), 1.8, [], 5); dot(g, ax.X(u0), ax.Y(Math.log10(s)), 4, cols[i]); txt(g, nm, ax.X(u0) + 3, ax.Y(Math.log10(s)) - 7, cols[i], 11, 'left', 'bottom', 600); }); const f0 = u => -3.5 - P.dH5 * 11604.5 / 1000 * (u - 1000 / 1000) / Math.LN10 + (P.th5 < 0.98 ? Math.log10(1 - P.th5 + 1e-3) : -3); curve(g, f0, 0.5, 3, ax.X, ax.Y, C.ink, 2.4, [4, 3], 5); dot(g, ax.X(1000 / P.T5), ax.Y(f0(1000 / P.T5)), 6, C.ink); }
+});
+
+/* ===================== ⑥ 立方稳定氧化锆与氧探头 ===================== */
+const sigZ = x => 1e2 * x * Math.exp(-x / 0.08) / 0.08 / 1;
+STEPS.push({ tab: ['⑥ 立方 ZrO₂ 与氧探头', '氧空位 · Nernst 电动势'], aT: '氧空位浓度与电导率:掺得越多空位越多,但太多时缔合使 σ 下降', aS: '本页示意:σ ∝ x·exp(−x/0.08),最大约在 7–8 mol%(书中:部分稳定的 Y–ZrO₂ 导电最大;全立方需更高掺杂,单位 OCR 不清)', bT: '氧探头:Nernst 电动势与汽车 λ 传感器', bS: '左:E = (RT/4F)ln(p₁/p₂),参比为空气 21.2 kPa;右:空燃比越过化学计量点(14.7)时氧分压跃变多个数量级,E 阶跃(示意曲线)',
+  enter() { P.x6 = 0.15; P.T6 = 1000; P.lp6 = 2; P.af6 = 14.7; syncCtl(); },
+  ctl: [['x6', '低价阳离子掺杂 x(Zr₁₋ₓMₓO₂₋ₓ/₂)', 0, 0.4, 0.005, f3], ['T6', '温度 T / K', 600, 1500, 10, v => v + ' K'], ['lp6', '被测气体 lg p(O₂) / Pa', -20, 5, 0.1, f1], ['af6', '空燃比(λ 传感器示意)', 13.8, 15.6, 0.01, f2]],
+  lesson() { const Ev = (R, T, p1, p2) => R * T / (4 * 96485) * Math.log(p1 / p2), p1 = Math.pow(10, P.lp6), E = Ev(8.314, P.T6, p1, 21200); return `<h3>⑥ 立方稳定氧化锆(CSZ)与氧探头(2.3.4.2)</h3>
+<p>纯氧化锆从锆英石 ZrSiO₄ 化学提取,有三种晶体结构:1170 ℃ 以下单斜稳定,1170–2370 ℃ 四方,2370 ℃ 到熔点 2680 ℃ 立方。<b>加入低价离子代替部分 Zr,可把立方结构稳定到室温</b>。立方 ZrO₂ 具萤石结构,O²⁻ 排成简单立方,Zr⁴⁺ 占据 1/2 的体心位置;低价阳离子置换 Zr⁴⁺ 导致 O²⁻ 空位,<b>空位稳定了结构,也使氧亚晶格中迁移率很高</b>——所以${T('立方稳定氧化锆')}几乎全是阴离子 O²⁻ 导电。能稳定立方结构的元素有 La、Sc、Y(书中 OCR 为“Ir”,按稳定氧化锆惯例理解)、Mg、Ca、Mn、In,主要条件是离子半径接近 Zr⁴⁺(r_s = 84 pm)。Ca²⁺(112 pm)最常用,加入量约 15 mol%;加入 Y³⁺(101 pm)约 0.13–0.68(单位 OCR 不清)可得稳定立方相,但最大导电性出现在加入约 0.07–0.08 时(此时是部分稳定的混合相),这种混合相抗热冲击性比全立方好。Sc 使材料电导率最高,低温下更有价值。</p>
+<p><b>${T('氧探头')}</b>:稳定立方氧化锆管表面烧结 Pt 丝电极,两根 Pt 引线接高阻伏特计,是一个固体电池;Pt 既加速氧离子的产生,又让它复合成氧分子,产生的电动势 E = (RT/4F) ln(p₁/p₂)(2.52),p₁、p₂ 为内外电极氧分压,通常取 p₂ 为空气参比 21.2 kPa。可用于测量气体或熔融金属中的氧含量;稳定氧化锆氧敏元件还用来监控汽车排气成分,使燃料与空气比保持最佳值,有利于防污染、提高发动机效率。</p>
+<div class="eq">x = ${f3(P.x6)}:氧空位浓度 ≈ x/2 每阳离子;σ(相对,示意)= ${sigZ(P.x6).toFixed(2)}
+T = ${P.T6} K,p₁ = 10^${f1(P.lp6)} Pa:E = (RT/4F)ln(p₁/p₂) = <b>${(E * 1000).toFixed(1)} mV</b>(p₂ = 21.2 kPa 空气)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H - 60, { x0: 0, x1: 0.4, y0: 0, y1: 10, xl: '掺杂 x', yl: 'σ(相对,示意)', B: 26 }); curve(g, sigZ, 0, 0.4, ax.X, ax.Y, C.accent, 3.2, [], 120); dot(g, ax.X(P.x6), ax.Y(sigZ(P.x6)), 7, C.gap); ln(g, ax.X(0.075), ax.T, ax.X(0.075), ax.T + ax.ph, alpha(C.c3, 0.8), 1, [4, 3]); txt(g, '最大导电', ax.X(0.075) + 4, ax.T + 12, C.c3, 11.5, 'left');
+    const n = 12, nv = Math.round(P.x6 / 0.4 * n * 0.5 * 2), y0 = H - 44; for (let i = 0; i < n; i++) { const x = 30 + i * (W - 60) / (n - 1), vac = ((i * 5) % n) < nv; if (vac) { g.strokeStyle = C.gap; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y0, 9, 0, TAU); g.stroke(); } else dot(g, x, y0, 9, alpha(C.gap, 0.75)); } txt(g, `O²⁻ 亚晶格(○ = 空位,${nv}/${n})`, 30, y0 - 16, C.muted, 11.5, 'left'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, hw = W / 2, Ev = (T, lp) => 8.314 * T / (4 * 96485) * Math.log(Math.pow(10, lp) / 21200) * 1000; const a1 = axes(g, hw, H, { x0: -20, x1: 5, y0: -1000, y1: 100, xl: 'lg p₁ / Pa', yl: 'E / mV', L: 50, R: 8 }); curve(g, lp => Ev(P.T6, lp), -20, 5, a1.X, a1.Y, C.accent, 3, [], 40); dot(g, a1.X(P.lp6), a1.Y(Ev(P.T6, P.lp6)), 6, C.gap); const lg = af => 3 - 23 / (1 + Math.exp(-(af - 14.7) / 0.05)) ; g.save(); g.translate(hw, 0); const a2 = axes(g, hw, H, { x0: 13.8, x1: 15.6, y0: -1000, y1: 100, xl: '空燃比(14.7=理想配比)', yl: 'E / mV', L: 50, R: 8 }); curve(g, af => Ev(P.T6, lg(af)), 13.8, 15.6, a2.X, a2.Y, C.c3, 3, [], 200); dot(g, a2.X(P.af6), a2.Y(Ev(P.T6, lg(P.af6))), 6, C.gap); g.restore(); }
+});
+
+/* ===================== ⑦ 本征半导体 ===================== */
+const NcT = (m, T) => 2.51e25 * Math.pow(m, 1.5) * Math.pow(T / 300, 1.5);   // m^-3
+STEPS.push({ tab: ['⑦ 本征半导体', 'n = N_c e^(−(E_g−E_F)/kT)'], aT: '导带电子的“状态密度 × 占据几率”:只在导带底附近有电子', aS: 'Z(E) ∝ √(E−E_g) 向上增长,f(E) ≈ e^(−(E−E_F)/kT) 向下衰减,乘积在导带底附近形成窄峰;价带里空穴同理', bT: '本征载流子浓度 n_i(T)', bS: 'n_i = √(N_cN_v) e^(−E_g/2kT):禁带越窄、温度越高,载流子越多;横轴 1000/T',
+  enter() { P.T7 = 300; P.Eg7 = 1.12; P.me7 = 1.08; P.mh7 = 0.56; syncCtl(); },
+  ctl: [['Eg7', '禁带宽度 E_g / eV', 0.2, 3.5, 0.01, f2], ['T7', '温度 T / K', 100, 900, 5, v => v + ' K'], ['me7', '电子有效质量 m_e*/m', 0.1, 2, 0.01, f2], ['mh7', '空穴有效质量 m_h*/m', 0.1, 2, 0.01, f2]],
+  btn: [['Si', () => { P.Eg7 = 1.12; P.me7 = 1.08; P.mh7 = 0.56; syncCtl(); }], ['Ge', () => { P.Eg7 = 0.67; P.me7 = 0.55; P.mh7 = 0.37; syncCtl(); }], ['GaAs', () => { P.Eg7 = 1.42; P.me7 = 0.067; P.mh7 = 0.48; syncCtl(); }], ['PbS(窄隙)', () => { P.Eg7 = 0.35; syncCtl(); }]],
+  lesson() { const T = P.T7, kT = kB * T, Nc = NcT(P.me7, T), Nv = NcT(P.mh7, T), ni = Math.sqrt(Nc * Nv) * Math.exp(-P.Eg7 / (2 * kT)), EF = P.Eg7 / 2 + 0.75 * kT * Math.log(P.mh7 / P.me7); return `<h3>⑦ ${T2('本征半导体')}与载流子数量(2.4.1)</h3>
+<p>半导体制备的目的是做出尽可能纯的材料(纯度可达 10⁻¹⁰),再可控地引入杂质(掺杂)。纯的半导体称${T2('本征半导体')},行为只由固有性质决定;因外部作用改变固有性质的称非本征(杂质)半导体,器件主要用非本征。以硅为例:金刚石结构,每个原子四个价电子都参与共价键;0 K 时全部电子在价带,与导带隔着 1.1 eV 的能隙。要让电子在电场中获得动能、对电流有贡献,至少需要 1.1 eV,来源是热激发或与温度无关的光子激发。半导体和绝缘体能带相似,只是半导体${T2('禁带宽度')}小,约在 3 eV 以下,绝缘体约在 6 eV 以上。表 2.9(室温 E_g/eV):Si 1.1,GaAs 1.4,GaP 2.25,CdS 2.42,Cu₂O 2.1,CdO 2.1,α-SiO₂ 2.8–3,BaTiO₃ 2.5–3.2,TiO₂ 3.05–3.8,Fe₂O₃ 3.1,AgI 2.8,Ga₂O₃ 4.6,金刚石 5.2–5.6,α-Al₂O₃ &gt; 8,PbS 0.35,PbSe 0.27–0.5,PbTe 0.25–0.30(表中几项 OCR 对应不可靠,已略去)。</p>
+<p><b>载流子数量</b>:量子力学证明半导体中电子、空穴的能量形式与金属自由电子相同,只是质量换成有效质量 E_e = ħ²k²/2m_e*,E_h 类似(2.53)。因此自由电子近似的${T2('状态密度')}同样有效:电子 Z(E) = C_e(E−E_g)^(1/2),C_e = 4π(2m_e*)^(3/2)/h³(2.54);空穴 Z(E) = C_h(−E)^(1/2)(2.55)(价带顶取零;空穴随能量减小状态密度增加)。电子总数 N_e = ∫Z(E)f(E)dE(2.56)。本征半导体中费米能级在禁带内,与导带底相距远大于 kT(室温 kT = 0.025 eV)(2.57),所以 f(E) ≈ exp[−(E−E_F)/kT](2.58)。令 x = (E−E_g)/kT,积分 ∫₀^∞ x^(1/2)e^(−x)dx = ½√π(2.62a),得 N_e = N_c exp[−(E_g−E_F)/kT],N_c = 2(2πm_e*kT/h²)^(3/2)(2.62b)。空穴同理 N_h = N_v exp(−E_F/kT),N_v = 2(2πm_h*kT/h²)^(3/2)(2.63–2.64)。本征情形 N_e = N_h(2.65)→ ${T2('费密能级')} E_F = E_g/2 + ¾kT ln(m_h*/m_e*)(2.67):因 kT 很小且有效质量差别不大,可粗略认为<b>费米能级位于禁带中央</b>。</p>
+<div class="eq">T = ${P.T7} K,kT = ${kT.toFixed(4)} eV:N_c = ${sci(Nc)} m⁻³,N_v = ${sci(Nv)} m⁻³(取 N_c(300 K,m* = 1) = 2.51×10²⁵ m⁻³)
+n_i = √(N_cN_v) e^(−E_g/2kT) = <b>${sci(ni)} m⁻³</b>(= ${sci(ni * 1e-6)} cm⁻³);E_F = E_g/2 + ¾kT ln(m_h/m_e) = ${EF.toFixed(3)} eV(禁带中央 ${(P.Eg7 / 2).toFixed(3)})</div>
+<p>参考:Si 300 K 的 n_i 通常取 1×10¹⁰ cm⁻³ 量级,与上面公式结果同量级(取决于有效质量取法)。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, kT = kB * P.T7, Eg = P.Eg7, EF = Eg / 2 + 0.75 * kT * Math.log(P.mh7 / P.me7), ex = 20, span = Math.min(0.7, Eg * 0.45 + 0.05) ; const ax = axes(g, W, H, { x0: -span, x1: Eg + span, y0: 0, y1: 1.1, xl: 'E / eV', yl: '相对' }); g.fillStyle = alpha(C.muted, 0.1); g.fillRect(ax.X(0), ax.T, ax.X(Eg) - ax.X(0), ax.ph); txt(g, '禁带', ax.X(Eg / 2), ax.T + 14, C.muted, 12, 'center'); const Ze = E => E > Eg ? Math.sqrt(E - Eg) : 0, Zh = E => E < 0 ? Math.sqrt(-E) : 0, fE = E => Math.exp(-(E - EF) / kT), hE = E => Math.exp((E - EF) / kT) / 1;
+    const ze = []; for (let k = 0; k <= 200; k++) { const E = Eg + k / 200 * span; ze.push([ax.X(E), ax.Y(Ze(E) / Math.sqrt(span) * 0.9)]); } poly(g, ze, alpha(C.c2, 0.9), 1.6); const pe = [], pm = Math.max(...Array.from({ length: 200 }, (_, k) => { const E = Eg + (k + 1) / 200 * span; return Ze(E) * fE(E); })) || 1; for (let k = 0; k <= 200; k++) { const E = Eg + k / 200 * span; pe.push([ax.X(E), ax.Y(Ze(E) * fE(E) / pm * 0.95)]); } poly(g, pe, C.accent, 3, false); const ph = []; for (let k = 0; k <= 200; k++) { const E = -k / 200 * span; ph.push([ax.X(E), ax.Y(Zh(E) * Math.exp(E / kT) / Math.max(1e-30, Math.max(...Array.from({ length: 200 }, (_, kk) => Zh(-(kk + 1) / 200 * span) * Math.exp(-(kk + 1) / 200 * span / kT)))) * 0.95)]); } poly(g, ph, C.gap, 3, false); ln(g, ax.X(EF), ax.T, ax.X(EF), ax.T + ax.ph, C.ink, 1.3, [5, 3]); txt(g, 'E_F', ax.X(EF) + 4, ax.T + 30, C.ink, 12, 'left'); txt(g, '蓝细:Z(E)(电子)  橙粗:电子 Z·f  红粗:空穴 Z·(1−f)', ax.X(Eg + span), ax.Y(1.03), C.muted, 11.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 1, x1: 10, y0: 0, y1: 26, xl: '1000/T / K⁻¹', yl: 'lg n_i / m⁻³' }), ni = (T, Eg, me, mh) => Math.log10(Math.sqrt(NcT(me, T) * NcT(mh, T)) * Math.exp(-Eg / (2 * kB * T))); [[0.67, 0.55, 0.37, 'Ge', C.c2], [1.12, 1.08, 0.56, 'Si', C.c3], [1.42, 0.067, 0.48, 'GaAs', C.muted]].forEach(([Eg, me, mh, nm, col]) => { curve(g, u => ni(1000 / u, Eg, me, mh), 1, 10, ax.X, ax.Y, alpha(col, 0.7), 1.5, [4, 3], 60); txt(g, nm, ax.X(1.05), ax.Y(ni(1000 / 1.05, Eg, me, mh)) - 6, col, 11.5, 'left', 'bottom'); }); curve(g, u => ni(1000 / u, P.Eg7, P.me7, P.mh7), 1, 10, ax.X, ax.Y, C.accent, 3.2, [], 80); dot(g, ax.X(1000 / P.T7), ax.Y(ni(P.T7, P.Eg7, P.me7, P.mh7)), 7, C.gap); }
+});
+const T2 = T;
+
+/* ===================== ⑧ 杂质半导体与费密能级 ===================== */
+function solveEF(T, Eg, Nd, Na, dEd, dEa, me, mh) { const kT = kB * T, Nc = NcT(me, T), Nv = NcT(mh, T); const Q = EF => { const n = Nc * Math.exp(-(Eg - EF) / kT), p = Nv * Math.exp(-EF / kT), Ed = Eg - dEd, Ea = dEa, ndp = Nd / (1 + Math.exp((EF - Ed) / kT)), nam = Na / (1 + Math.exp((Ea - EF) / kT)); return n + nam - p - ndp; }; let lo = -0.6, hi = Eg + 0.6; for (let i = 0; i < 90; i++) { const m = (lo + hi) / 2; if (Q(m) > 0) hi = m; else lo = m; } const EF = (lo + hi) / 2; return { EF, n: Nc * Math.exp(-(Eg - EF) / kT), p: Nv * Math.exp(-EF / kT) }; }
+STEPS.push({ tab: ['⑧ 杂质半导体 · 费密能级', '冻结 → 饱和 → 本征'], aT: '能带图:费密能级与施主、受主能级的相对位置', aS: '蓝线 E_F;随温度升高 n 型的 E_F 从导带–施主之间向禁带中央移动;当 N_a > N_d 时变成 p 型', bT: '载流子浓度 n、p 与温度:三个区域', bS: '低温冻结区(n ∝ exp(−ΔE_d/2kT))→ 饱和区(n ≈ N_d)→ 本征区(n ≈ n_i)',
+  enter() { P.T8 = 300; P.lNd8 = 22; P.lNa8 = 0; P.er8 = 12; P.mr8 = 0.5; syncCtl(); },
+  ctl: [['T8', '温度 T / K', 20, 900, 5, v => v + ' K'], ['lNd8', '施主浓度 lg N_d / m⁻³(0=无)', 0, 26, 0.1, v => v ? '10^' + f1(v) : '无'], ['lNa8', '受主浓度 lg N_a / m⁻³(0=无)', 0, 26, 0.1, v => v ? '10^' + f1(v) : '无'], ['er8', '相对介电常数 ε_r', 5, 20, 0.5, f1], ['mr8', '有效质量 m*/m', 0.1, 1.2, 0.01, f2]],
+  btn: [['n 型(Si:P)', () => { P.lNd8 = 22; P.lNa8 = 0; syncCtl(); }], ['p 型(Si:In)', () => { P.lNd8 = 0; P.lNa8 = 22; syncCtl(); }], ['补偿:10²⁰ In + 10²¹ P', () => { P.lNd8 = 21; P.lNa8 = 20; syncCtl(); }]],
+  lesson() { const dE = 13.6 * P.mr8 / (P.er8 * P.er8), Nd = P.lNd8 ? Math.pow(10, P.lNd8) : 0, Na = P.lNa8 ? Math.pow(10, P.lNa8) : 0, r = solveEF(P.T8, P.Eg8, Nd, Na, dE, dE, 1.08, 0.56), typ = Nd > Na ? 'n 型' : Na > Nd ? 'p 型' : '补偿(≈本征)'; return `<h3>⑧ 杂质半导体(2.4.2)</h3>
+<p><b>${T('n 型半导体')}</b>:在硅中加入Ⅴ族元素 Sb、As、P(浓度低于 10⁻⁶),晶体结构几乎不变,但它取代硅原子后用四个价电子成键,多出的一个电子与核束缚很松。从价带激发要克服 E_g,而释放这个电子所需能量小得多,所以杂质电子能级靠近导带,E_g − E_d 的典型值 ~10⁻² eV(表 2.10:Si 中 Sb 0.039、P 0.045、As 0.049 eV;Ge 中 0.0096–0.0127 eV);0 K 时它被电子占据不导电,有限温度只需不高于 10⁻² eV 的能量就能激发到导带——杂质“捐赠”电子,E_d 称${T('施主')}能级。用氢原子模型估计:E = m e⁴/(8ε₀²h²) = 13.6 eV(2.68),换成材料介电常数和导带底有效质量:E_d = m*e⁴/(8ε²h²)(2.69);硅 ε_r = 12、m* = 0.5m,得 E_g − E_d ≈ 0.05 eV,与实测差不多。<b>${T('p 型半导体')}</b>:加入Ⅲ族 In、Al、B,少一个键电子 → 空穴(可看成带正电粒子、价带顶缺电子、或本应有电子处的空位),被接受的电子能量略高于价带顶,E_a 称受主能级(Si 中 In 0.160、Ga 0.065、B 0.045、Al 0.057 eV)。真实材料施主受主并存:哪种多就是哪型——每 m³ 10²⁰ 个 In 是 p 型,10²¹ 个 P 则磷的电子不仅到达导带,还填满受主能级,使它成为 n 型。</p>
+<p><b>载流子数与费密能级</b>:(2.62b)、(2.63) 对非本征半导体同样适用,难点是确定 E_F 并同时考虑施主受主。条件是晶体电中性:N_e + N_a⁻ = N_h + N_d⁺(2.70),游离施主 N_d⁺ = N_d[1 − f(E_d)](2.71),游离受主 N_a⁻ = N_a f(E_a)(2.72),解出 E_F。n 型且 N_e ≫ N_h、N_d⁺ ≫ N_a⁻ 时 N_e ≈ N_d⁺(2.73),得 E_F = E_d + kT ln{−½ + ½[1 + 4(N_d/N_c)exp((E_g−E_d)/kT)]^(1/2)}(2.75)。三个温区:<b>低温</b> exp[(E_g−E_d)/kT] ≫ 1:E_F = (E_g + E_d)/2 + (kT/2)ln(N_d/N_c)(2.76),n = √(N_cN_d) exp[−(E_g−E_d)/2kT](2.77),E_F 在导带底与施主能级之间;<b>中温</b>(饱和区):exp[(E_g−E_d)/kT] ≈ 1,E_F = E_d − kT ln(N_c/N_d),n ≈ N_d(2.78),E_F 随温度升高向本征费米能级靠近(施主电子已全部跃迁到导带);<b>高温</b>:成为本征半导体,E_F 位于禁带中央。图 2.34c:n 型施主浓度 10²⁶ m⁻³ 时,600 ℃ 以下 E_F 靠近导带底;p 型受主 10²⁵ m⁻³ 时 400 ℃ 以下 E_F 靠近价带顶;杂质浓度降低 E_F 向禁带中央移动。</p>
+<div class="eq">本页取 Si:E_g = ${P.Eg8} eV,m_e* = 1.08m,m_h* = 0.56m;E_d、E_a 均取氢模型估计 ${f3(dE)} eV(13.6·m*/ε_r²)
+T = ${P.T8} K:${typ};E_F = ${r.EF.toFixed(3)} eV(距价带顶);n = ${sci(r.n)} m⁻³,p = ${sci(r.p)} m⁻³</div>
+<p>注:这里用玻尔兹曼近似求 n、p(书中同样),掺杂浓度接近 N_c ≈ 10²⁵ m⁻³ 以上时简并,结果仅作趋势参考;受主、施主不计自旋简并因子。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, Eg = P.Eg8, kT = kB * P.T8, dE = 13.6 * P.mr8 / (P.er8 * P.er8), Nd = P.lNd8 ? Math.pow(10, P.lNd8) : 0, Na = P.lNa8 ? Math.pow(10, P.lNa8) : 0, r = solveEF(P.T8, Eg, Nd, Na, dE, dE, 1.08, 0.56), X0 = 80, X1 = W - 40, Y = e => H - 40 - (e + 0.15) / (Eg + 0.3) * (H - 80); g.fillStyle = alpha(C.c2, 0.14); g.fillRect(X0, Y(Eg + 0.15), X1 - X0, Y(Eg) - Y(Eg + 0.15)); g.fillRect(X0, Y(0), X1 - X0, Y(-0.15) - Y(0)); ln(g, X0, Y(Eg), X1, Y(Eg), C.ink, 2.5); ln(g, X0, Y(0), X1, Y(0), C.ink, 2.5); txt(g, 'E_c', X0 - 6, Y(Eg), C.ink, 12, 'right'); txt(g, 'E_v', X0 - 6, Y(0), C.ink, 12, 'right');
+    if (Nd > 0) { ln(g, X0 + 40, Y(Eg - dE), X1 - 40, Y(Eg - dE), C.c3, 2, [6, 3]); txt(g, `E_d(导带下 ${dE.toFixed(3)} eV)`, X1 - 40, Y(Eg - dE) + 12, C.c3, 11.5, 'right'); } if (Na > 0) { ln(g, X0 + 40, Y(dE), X1 - 40, Y(dE), C.gap, 2, [6, 3]); txt(g, `E_a(价带上 ${dE.toFixed(3)} eV)`, X1 - 40, Y(dE) - 12, C.gap, 11.5, 'right'); }
+    ln(g, X0, Y(r.EF), X1, Y(r.EF), C.accent, 3); txt(g, `E_F = ${r.EF.toFixed(3)} eV`, X0 + 4, Y(r.EF) - 8, C.accent, 12.5, 'left', 'bottom', 700); const ne = Math.min(40, Math.max(0, Math.round(Math.log10(Math.max(1, r.n)) - 14) * 2)), nh = Math.min(40, Math.max(0, Math.round(Math.log10(Math.max(1, r.p)) - 14) * 2)); for (let i = 0; i < ne; i++) dot(g, X0 + 20 + ((i * 0.37 + P.t * 0.2) % 1) * (X1 - X0 - 40), Y(Eg + 0.05 + ((i * 0.713) % 1) * 0.08), 3.2, C.c2); for (let i = 0; i < nh; i++) dot(g, X0 + 20 + ((i * 0.53 + P.t * 0.2) % 1) * (X1 - X0 - 40), Y(-0.03 - ((i * 0.713) % 1) * 0.08), 3.2, C.gap); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, dE = 13.6 * P.mr8 / (P.er8 * P.er8), Nd = P.lNd8 ? Math.pow(10, P.lNd8) : 0, Na = P.lNa8 ? Math.pow(10, P.lNa8) : 0, ax = axes(g, W, H, { x0: 0.8, x1: 20, y0: 8, y1: 28, xl: '1000/T / K⁻¹', yl: 'lg n, lg p / m⁻³' }); const lg = v => Math.log10(Math.max(v, 1e-9)); curve(g, u => lg(solveEF(1000 / u, P.Eg8, Nd, Na, dE, dE, 1.08, 0.56).n), 1.1, 20, ax.X, ax.Y, C.c2, 3, [], 120); curve(g, u => lg(solveEF(1000 / u, P.Eg8, Nd, Na, dE, dE, 1.08, 0.56).p), 1.1, 20, ax.X, ax.Y, C.gap, 3, [], 120); curve(g, u => lg(Math.sqrt(NcT(1.08, 1000 / u) * NcT(0.56, 1000 / u)) * Math.exp(-P.Eg8 / (2 * kB * 1000 / u))), 1.1, 20, ax.X, ax.Y, alpha(C.muted, 0.7), 1.4, [4, 3], 80); ln(g, ax.X(1000 / P.T8), ax.T, ax.X(1000 / P.T8), ax.T + ax.ph, alpha(C.ink, 0.6), 1, [4, 3]); txt(g, '蓝:电子 n  橙:空穴 p  灰虚线:本征 n_i', ax.X(19.8), ax.Y(27.2), C.muted, 11.5, 'right'); }
+});
+
+/* ================= 框架 ================= */
+let cur = 0;
+$('tabs').innerHTML = STEPS.map((s, i) => `<button class="tab" data-s="${i}" aria-pressed="${i === 0}">${s.tab[0]}<small>${s.tab[1]}</small></button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStep(+b.dataset.s); });
+function setStep(i) {
+  cur = i; const s = STEPS[i];
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+  $('aTitle').textContent = s.aT; $('aSub').textContent = s.aS; $('bTitle').textContent = s.bT; $('bSub').textContent = s.bS;
+  if (typeof refreshLesson === 'function') refreshLesson(); else $('lesson').innerHTML = s.lesson(); if (typeof buildOps === 'function') buildOps(); if (s.enter) s.enter.call(s);
+  $('ctl').innerHTML = (s.ctl || []).map(([k, l, mn, mx, st]) => `<div class="field"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input id="c_${k}" data-k="${k}" type="range" min="${mn}" max="${mx}" step="${st}"></div>`).join('');
+  $('btns').innerHTML = (s.btn || []).map(([l], j) => `<button class="btn" data-b="${j}">${l}</button>`).join('');
+  $('read').hidden = true;
+  syncCtl();
+}
+$('ctl').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value; if (k === 'a' || k === 'xi') getJ(); P.wanAuto = false; P.siAuto = false; if (k === 'pathS') P.playing = false; syncCtl(); });
+$('btns').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; STEPS[cur].btn[+b.dataset.b][1](); });
+function syncCtl(quiet) { (STEPS[cur].ctl || []).forEach(([k, , , , , f]) => { const el = $('c_' + k); if (!el) return; if (!quiet || document.activeElement !== el) el.value = P[k]; $('o_' + k).textContent = f(P[k]); }); }
+$('cvA').addEventListener('click', e => { const s = STEPS[cur]; if (!s.click) return; const r = e.currentTarget.getBoundingClientRect(); s.click.call(s, e.clientX - r.left, e.clientY - r.top); });
+
+{ const c = $('cvA'); let dn = false;
+  const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { const s = STEPS[cur]; if (!s.drag) return; dn = true; c.setPointerCapture(e.pointerId); s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointermove', e => { const s = STEPS[cur]; c.style.cursor = s.drag ? 'crosshair' : 'default'; if (dn && s.drag) s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointerup', () => dn = false); c.addEventListener('pointercancel', () => dn = false); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; P.t += dt;
+  const s = STEPS[cur]; if (s.tick) s.tick.call(s, dt);
+  if (cvs.cvA.w) s.drawA.call(s, begin('cvA')); if (cvs.cvB.w) s.drawB.call(s, begin('cvB'));
+  requestAnimationFrame(frame);
+}
+const themeRefresh = () => readColors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeRefresh);
+new MutationObserver(themeRefresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+readColors(); setStep(0); requestAnimationFrame(frame);
+
+var refreshLesson = function () { $('lesson').innerHTML = STEPS[cur].lesson(); };
+$('ctl').addEventListener('input', e => { if (e.target.dataset.k) refreshLesson(); });
+window.sim = { P, STEPS, setStep, solveEF, NcT };
+})();
+</script>
+
+</body>
+</html>
